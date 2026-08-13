@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para mi bebé preciosa 💖</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  overflow:hidden;
+  font-family:Georgia,serif;
+  color:#fff;
+  background:
+    radial-gradient(circle at top,#ffb0ca,#c52f68 48%,#57142f);
+}
+
+/* FONDO */
+.bg{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.kitty{
+  position:absolute;
+  font-size:55px;
+  opacity:.75;
+  animation:float 9s linear infinite;
+  user-select:none;
+}
+
+@keyframes float{
+  0%{
+    transform:translateY(110vh) rotate(-12deg);
+  }
+
+  100%{
+    transform:translateY(-130vh) rotate(12deg);
+  }
+}
+
+/* CONTENEDOR */
+.wrap{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.card{
+  width:min(720px,94vw);
+  max-height:92vh;
+  overflow:auto;
+  text-align:center;
+  padding:30px;
+  border-radius:30px;
+
+  background:rgba(255,255,255,.14);
+
+  backdrop-filter:blur(13px);
+
+  box-shadow:
+    0 20px 60px #0005;
+}
+
+h1{
+  font-size:clamp(38px,7vw,65px);
+  margin:5px 0 8px;
+
+  text-shadow:
+    0 3px 10px rgba(0,0,0,.2);
+}
+
+p{
+  line-height:1.7;
+}
+
+/* JUEGO */
+#game{
+  height:250px;
+  position:relative;
+
+  border-radius:22px;
+
+  background:rgba(0,0,0,.12);
+
+  border:1px solid rgba(255,255,255,.25);
+
+  overflow:hidden;
+}
+
+/* CORAZONES */
+.heart{
+  position:absolute;
+
+  border:0;
+  background:none;
+
+  font-size:43px;
+
+  cursor:pointer;
+
+  transition:
+    transform .15s,
+    filter .15s;
+
+  filter:
+    drop-shadow(0 0 7px #ffb6d9);
+
+  animation:heartBeat 1.2s infinite;
+
+  z-index:5;
+}
+
+.heart:hover{
+  transform:scale(1.4);
+
+  filter:
+    drop-shadow(0 0 15px white);
+}
+
+@keyframes heartBeat{
+
+  0%,100%{
+    transform:scale(1);
+  }
+
+  50%{
+    transform:scale(1.15);
+  }
+
+}
+
+/* CORAZÓN FINAL */
+.final-heart{
+  animation:finalHeart 1.2s infinite;
+
+  filter:
+    drop-shadow(0 0 20px #ffb6d9);
+}
+
+@keyframes finalHeart{
+
+  0%,100%{
+    transform:scale(1);
+  }
+
+  50%{
+    transform:scale(1.2);
+  }
+
+}
+
+/* BOTONES */
+.answer{
+  border:0;
+
+  border-radius:30px;
+
+  padding:13px 32px;
+
+  font-size:18px;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+  color:#fff;
+
+  background:#c52f68;
+
+  transition:
+    transform .2s,
+    font-size .2s,
+    padding .2s;
+
+  box-shadow:
+    0 5px 15px rgba(0,0,0,.2);
+}
+
+.answer:hover{
+  transform:scale(1.08);
+}
+
+#yes{
+  background:
+    linear-gradient(135deg,#ff4f91,#d51e61);
+
+  z-index:10;
+}
+
+#no{
+  background:
+    linear-gradient(135deg,#8f3155,#68213d);
+
+  z-index:20;
+}
+
+/* AREA DE BOTONES */
+#buttonsArea{
+  position:relative;
+
+  min-height:100px;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  gap:14px;
+
+  flex-wrap:wrap;
+}
+
+/* MENSAJE DEL NO */
+#noMsg{
+  animation:sadMessage .5s ease;
+}
+
+@keyframes sadMessage{
+
+  from{
+    opacity:0;
+    transform:translateY(15px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+/* HELLO KITTY */
+.sad-kitty{
+  width:min(230px,80%);
+
+  border-radius:18px;
+
+  display:block;
+
+  margin:15px auto;
+
+  box-shadow:
+    0 8px 25px #0003;
+
+  animation:sadKitty .6s ease;
+}
+
+@keyframes sadKitty{
+
+  from{
+    opacity:0;
+    transform:scale(.7);
+  }
+
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+
+}
+
+/* CARTA */
+#letter{
+  display:none;
+
+  margin-top:24px;
+
+  padding:28px;
+
+  text-align:left;
+
+  color:#5a1735;
+
+  background:#fff;
+
+  border-radius:22px;
+
+  line-height:1.8;
+
+  animation:show .7s ease;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.15);
+}
+
+#letter h2{
+  text-align:center;
+
+  margin-top:0;
+}
+
+@keyframes show{
+
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:none;
+  }
+
+}
+
+/* REINICIAR */
+button.restart{
+
+  border:0;
+
+  border-radius:30px;
+
+  padding:12px 22px;
+
+  margin-top:18px;
+
+  cursor:pointer;
+
+  font-weight:bold;
+
+  color:#9b194c;
+
+  background:white;
+
+  transition:.2s;
+}
+
+button.restart:hover{
+  transform:scale(1.08);
+}
+
+/* CORAZONES QUE APARECEN AL FINAL */
+.love-message{
+  font-size:18px;
+  color:#9b194c;
+  margin-top:10px;
+}
+
+/* CELULARES */
+@media(max-width:500px){
+
+  .card{
+    padding:22px;
+  }
+
+  #game{
+    height:230px;
+  }
+
+  .answer{
+    padding:12px 25px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- DECORACIÓN DEL FONDO -->
+<div class="bg" id="decor"></div>
+
+
+<div class="wrap">
+
+<div class="card">
+
+  <h1>Para vos 💖</h1>
+
+  <p>
+    Antes de llegar a la carta,
+    atrapá todos los corazones. 💕
+  </p>
+
+
+  <!-- JUEGO -->
+  <div id="game"></div>
+
+  <p id="score">
+    Corazones: 0 / 10
+  </p>
+
+
+  <!-- PREGUNTA -->
+  <section
+    id="question"
+    style="
+      display:none;
+      margin-top:24px;
+      padding:28px;
+      text-align:center;
+      color:#5a1735;
+      background:#fff;
+      border-radius:22px;
+    "
+  >
+
+    <h2 style="margin-top:0">
+      ¿Me amas? 💕
+    </h2>
+
+    <p>
+      Elegí una respuesta.
+    </p>
+
+
+    <!-- BOTONES -->
+    <div id="buttonsArea">
+
+      <button class="answer" id="yes">
+        Sí ❤️
+      </button>
+
+      <button class="answer" id="no">
+        No 💔
+      </button>
+
+    </div>
+
+
+    <!-- MENSAJE DEL NO -->
+    <div
+      id="noMsg"
+      style="
+        display:none;
+        margin-top:18px;
+      "
+    >
+
+      <p
+        id="noText"
+        style="font-size:18px"
+      >
+        ¿Estás segura? 🥺
+      </p>
+
+
+      <!-- HELLO KITTY TRISTE -->
+      <img
+        class="sad-kitty"
+        src="https://media.tenor.com/7eK8pK8mJ9AAAAAC/hello-kitty-sad.gif"
+        alt="Hello Kitty triste"
+      >
+
+    </div>
+
+  </section>
+
+
+  <!-- CARTA -->
+  <section id="letter">
+
+    <h2>
+      Para mi bebé preciosa 💖
+    </h2>
+
+
+    <p>
+      Hace mucho que no hago una página y quería probar
+      si podía hacerte una, dedicándote lo mucho que te quiero.
+      Me encanta todo de vos.
+    </p>
+
+
+    <p>
+      Quiero que tengamos un futuro donde nuestros hijos
+      nos digan “qué asco” cuando nos demos un beso.
+      Quiero que, cuando nos salgan nuestras primeras canas,
+      miremos atrás y veamos las nuevas generaciones que
+      van a tener nuestros apellidos y tus ojos tan hermosos
+      que tenés.
+    </p>
+
+
+    <p>
+      No es un “regalo” físico, pero me dieron ganas de
+      hacerte este regalo, contando lo que me demoré.
+      Fueron 3 horas en total.
+      No te dije nada porque no sabía si me iba a salir,
+      entonces quedaba como un bldo si no lo hacía bien.
+    </p>
+
+
+    <p>
+      Espero que te guste y que puedas sentir,
+      aunque sea un poquito, todo el amor con el que
+      hice esto para vos.
+    </p>
+
+
+    <p>
+      <b>
+        Te quiero mucho, mi bebé preciosa. ❤️
+      </b>
+    </p>
+
+  </section>
+
+
+  <!-- REINICIAR -->
+  <button
+    class="restart"
+    id="restart"
+    style="display:none"
+  >
+    Volver a jugar 💖
+  </button>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* ELEMENTOS */
+
+const game =
+  document.getElementById('game');
+
+const score =
+  document.getElementById('score');
+
+const question =
+  document.getElementById('question');
+
+const letter =
+  document.getElementById('letter');
+
+const restart =
+  document.getElementById('restart');
+
+const yes =
+  document.getElementById('yes');
+
+const no =
+  document.getElementById('no');
+
+const buttonsArea =
+  document.getElementById('buttonsArea');
+
+const noMsg =
+  document.getElementById('noMsg');
+
+const noText =
+  document.getElementById('noText');
+
+const decor =
+  document.getElementById('decor');
+
+
+/* VARIABLES */
+
+let n=0;
+
+let noClicks=0;
+
+
+/* CREAR CORAZONES */
+
+function heart(){
+
+  /* TERMINÓ EL JUEGO */
+
+  if(n>=10){
+
+    question.style.display='block';
+
+    game.innerHTML=`
+
+      <div
+        class="final-heart"
+        style="
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          height:100%;
+          font-size:90px;
+        "
+      >
+        💖
+      </div>
+
+    `;
+
+    score.textContent=
+      '¡Terminaste el juego! 💕';
+
+    return;
+  }
+
+
+  /* CREAR BOTÓN */
+
+  const h=
+    document.createElement('button');
+
+
+  h.className='heart';
+
+
+  /* CORAZÓN DE AMOR */
+
+  h.textContent='💖';
+
+
+  /* POSICIÓN ALEATORIA */
+
+  h.style.left=
+    (4+Math.random()*88)+'%';
+
+  h.style.top=
+    (5+Math.random()*78)+'%';
+
+
+  /* VELOCIDAD ALEATORIA */
+
+  h.style.animationDuration=
+    (0.9+Math.random()*.7)+'s';
+
+
+  /* AL TOCAR */
+
+  h.onclick=()=>{
+
+    n++;
+
+
+    score.textContent=
+      `Corazones: ${n} / 10`;
+
+
+    h.remove();
+
+
+    setTimeout(
+      heart,
+      100
+    );
+
+  };
+
+
+  game.appendChild(h);
+
+}
+
+
+/* REINICIAR TODO */
+
+function start(){
+
+  n=0;
+
+  noClicks=0;
+
+
+  question.style.display='none';
+
+  letter.style.display='none';
+
+  restart.style.display='none';
+
+
+  game.innerHTML='';
+
+
+  score.textContent=
+    'Corazones: 0 / 10';
+
+
+  /* RESTAURAR BOTÓN SÍ */
+
+  yes.style.fontSize='18px';
+
+  yes.style.padding=
+    '13px 32px';
+
+
+  /* RESTAURAR BOTÓN NO */
+
+  no.style.fontSize='18px';
+
+  no.style.position='static';
+
+  no.style.left='';
+
+  no.style.top='';
+
+
+  noMsg.style.display='none';
+
+
+  noText.textContent=
+    '¿Estás segura? 🥺';
+
+
+  /* VOLVER A CREAR CORAZÓN */
+
+  heart();
+
+}
+
+
+/* BOTÓN SÍ */
+
+yes.onclick=()=>{
+
+  question.style.display='none';
+
+  letter.style.display='block';
+
+  restart.style.display='inline-block';
+
+};
+
+
+/* BOTÓN NO */
+
+no.onclick=()=>{
+
+  noClicks++;
+
+
+  /* MOSTRAR HELLO KITTY */
+
+  noMsg.style.display='block';
+
+
+  /* HACER CRECER SÍ */
+
+  const newSize=
+    18+(noClicks*7);
+
+  yes.style.fontSize=
+    newSize+'px';
+
+
+  yes.style.padding=
+    (13+noClicks*3)+'px '+
+    (32+noClicks*5)+'px';
+
+
+  /* HACER PEQUEÑO NO */
+
+  const noSize=
+    Math.max(
+      10,
+      18-(noClicks*2)
+    );
+
+  no.style.fontSize=
+    noSize+'px';
+
+
+  /* MENSAJES */
+
+  if(noClicks===1){
+
+    noText.textContent=
+      '¿Estás segura? 🥺💔';
+
+  }
+
+  else if(noClicks===2){
+
+    noText.textContent=
+      'Piénsalo otra vez... 😭💔';
+
+  }
+
+  else if(noClicks===3){
+
+    noText.textContent=
+      '¡No me hagas esto! 😭💔';
+
+  }
+
+  else if(noClicks===4){
+
+    noText.textContent=
+      '¿De verdad vas a decir que no? 🥺';
+
+  }
+
+  else if(noClicks>=5){
+
+    noText.textContent=
+      '¡El botón No está escapando! 😭💨';
+
+  }
+
+
+  /*
+    A PARTIR DEL SEGUNDO "NO",
+    EL BOTÓN EMPIEZA A ESCAPARSE
+  */
+
+  if(noClicks>=2){
+
+    no.style.position='absolute';
+
+
+    const areaWidth=
+      buttonsArea.clientWidth;
+
+
+    const areaHeight=
+      buttonsArea.clientHeight;
+
+
+    const maxX=
+      Math.max(
+        10,
+        areaWidth-100
+      );
+
+
+    const maxY=
+      Math.max(
+        10,
+        areaHeight-50
+      );
+
+
+    no.style.left=
+      Math.random()*maxX+'px';
+
+
+    no.style.top=
+      Math.random()*maxY+'px';
+
+  }
+
+};
+
+
+/* CUANDO EL MOUSE SE ACERCA AL NO */
+
+no.addEventListener(
+  'mouseenter',
+  ()=>{
+
+    if(noClicks>=2){
+
+      no.style.position='absolute';
+
+
+      const areaWidth=
+        buttonsArea.clientWidth;
+
+
+      const areaHeight=
+        buttonsArea.clientHeight;
+
+
+      const maxX=
+        Math.max(
+          10,
+          areaWidth-100
+        );
+
+
+      const maxY=
+        Math.max(
+          10,
+          areaHeight-50
+        );
+
+
+      no.style.left=
+        Math.random()*maxX+'px';
+
+
+      no.style.top=
+        Math.random()*maxY+'px';
+
+    }
+
+  }
+);
+
+
+/* REINICIAR */
+
+restart.onclick=start;
+
+
+/* DECORACIÓN */
+
+for(
+  let i=0;
+  i<16;
+  i++
+){
+
+  const k=
+    document.createElement('div');
+
+
+  k.className='kitty';
+
+
+  k.textContent=
+    ['💗','💕','💞','💓','💘'][
+      Math.floor(
+        Math.random()*5
+      )
+    ];
+
+
+  k.style.left=
+    Math.random()*95+'%';
+
+
+  k.style.animationDelay=
+    Math.random()*9+'s';
+
+
+  k.style.fontSize=
+    (35+Math.random()*35)+'px';
+
+
+  decor.appendChild(k);
+
+}
+
+
+/* INICIAR */
+
+start();
+
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para mi bebé preciosa 💖</title>
+
+<style>
+*{
+  box-sizing:border-box;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  overflow:hidden;
+  font-family:Georgia,serif;
+  color:#fff;
+  background:
+    radial-gradient(circle at top,#ffb0ca,#c52f68 48%,#57142f);
+}
+
+/* FONDO */
+.bg{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+
+.kitty{
+  position:absolute;
+  font-size:55px;
+  opacity:.75;
+  animation:float 9s linear infinite;
+  user-select:none;
+}
+
+@keyframes float{
+  0%{
+    transform:translateY(110vh) rotate(-12deg);
+  }
+
+  100%{
+    transform:translateY(-130vh) rotate(12deg);
+  }
+}
+
+/* CONTENEDOR */
+.wrap{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+}
+
+.card{
+  width:min(720px,94vw);
+  max-height:92vh;
+  overflow:auto;
+  text-align:center;
+  padding:30px;
+  border-radius:30px;
+
+  background:rgba(255,255,255,.14);
+
+  backdrop-filter:blur(13px);
+
+  box-shadow:
+    0 20px 60px #0005;
+}
+
+h1{
+  font-size:clamp(38px,7vw,65px);
+  margin:5px 0 8px;
+
+  text-shadow:
+    0 3px 10px rgba(0,0,0,.2);
+}
+
+p{
+  line-height:1.7;
+}
+
+/* JUEGO */
+#game{
+  height:250px;
+  position:relative;
+
+  border-radius:22px;
+
+  background:rgba(0,0,0,.12);
+
+  border:1px solid rgba(255,255,255,.25);
+
+  overflow:hidden;
+}
+
+/* CORAZONES */
+.heart{
+  position:absolute;
+
+  border:0;
+  background:none;
+
+  font-size:43px;
+
+  cursor:pointer;
+
+  transition:
+    transform .15s,
+    filter .15s;
+
+  filter:
+    drop-shadow(0 0 7px #ffb6d9);
+
+  animation:heartBeat 1.2s infinite;
+
+  z-index:5;
+}
+
+.heart:hover{
+  transform:scale(1.4);
+
+  filter:
+    drop-shadow(0 0 15px white);
+}
+
+@keyframes heartBeat{
+
+  0%,100%{
+    transform:scale(1);
+  }
+
+  50%{
+    transform:scale(1.15);
+  }
+
+}
+
+/* CORAZÓN FINAL */
+.final-heart{
+  animation:finalHeart 1.2s infinite;
+
+  filter:
+    drop-shadow(0 0 20px #ffb6d9);
+}
+
+@keyframes finalHeart{
+
+  0%,100%{
+    transform:scale(1);
+  }
+
+  50%{
+    transform:scale(1.2);
+  }
+
+}
+
+/* BOTONES */
+.answer{
+  border:0;
+
+  border-radius:30px;
+
+  padding:13px 32px;
+
+  font-size:18px;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+  color:#fff;
+
+  background:#c52f68;
+
+  transition:
+    transform .2s,
+    font-size .2s,
+    padding .2s;
+
+  box-shadow:
+    0 5px 15px rgba(0,0,0,.2);
+}
+
+.answer:hover{
+  transform:scale(1.08);
+}
+
+#yes{
+  background:
+    linear-gradient(135deg,#ff4f91,#d51e61);
+
+  z-index:10;
+}
+
+#no{
+  background:
+    linear-gradient(135deg,#8f3155,#68213d);
+
+  z-index:20;
+}
+
+/* AREA DE BOTONES */
+#buttonsArea{
+  position:relative;
+
+  min-height:100px;
+
+  display:flex;
+
+  justify-content:center;
+
+  align-items:center;
+
+  gap:14px;
+
+  flex-wrap:wrap;
+}
+
+/* MENSAJE DEL NO */
+#noMsg{
+  animation:sadMessage .5s ease;
+}
+
+@keyframes sadMessage{
+
+  from{
+    opacity:0;
+    transform:translateY(15px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+
+}
+
+/* HELLO KITTY */
+.sad-kitty{
+  width:min(230px,80%);
+
+  border-radius:18px;
+
+  display:block;
+
+  margin:15px auto;
+
+  box-shadow:
+    0 8px 25px #0003;
+
+  animation:sadKitty .6s ease;
+}
+
+@keyframes sadKitty{
+
+  from{
+    opacity:0;
+    transform:scale(.7);
+  }
+
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+
+}
+
+/* CARTA */
+#letter{
+  display:none;
+
+  margin-top:24px;
+
+  padding:28px;
+
+  text-align:left;
+
+  color:#5a1735;
+
+  background:#fff;
+
+  border-radius:22px;
+
+  line-height:1.8;
+
+  animation:show .7s ease;
+
+  box-shadow:
+    0 10px 30px rgba(0,0,0,.15);
+}
+
+#letter h2{
+  text-align:center;
+
+  margin-top:0;
+}
+
+@keyframes show{
+
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+
+  to{
+    opacity:1;
+    transform:none;
+  }
+
+}
+
+/* REINICIAR */
+button.restart{
+
+  border:0;
+
+  border-radius:30px;
+
+  padding:12px 22px;
+
+  margin-top:18px;
+
+  cursor:pointer;
+
+  font-weight:bold;
+
+  color:#9b194c;
+
+  background:white;
+
+  transition:.2s;
+}
+
+button.restart:hover{
+  transform:scale(1.08);
+}
+
+/* CORAZONES QUE APARECEN AL FINAL */
+.love-message{
+  font-size:18px;
+  color:#9b194c;
+  margin-top:10px;
+}
+
+/* CELULARES */
+@media(max-width:500px){
+
+  .card{
+    padding:22px;
+  }
+
+  #game{
+    height:230px;
+  }
+
+  .answer{
+    padding:12px 25px;
+  }
+
+}
+</style>
+</head>
+
+<body>
+
+<!-- DECORACIÓN DEL FONDO -->
+<div class="bg" id="decor"></div>
+
+
+<div class="wrap">
+
+<div class="card">
+
+  <h1>Para vos 💖</h1>
+
+  <p>
+    Antes de llegar a la carta,
+    atrapá todos los corazones. 💕
+  </p>
+
+
+  <!-- JUEGO -->
+  <div id="game"></div>
+
+  <p id="score">
+    Corazones: 0 / 10
+  </p>
+
+
+  <!-- PREGUNTA -->
+  <section
+    id="question"
+    style="
+      display:none;
+      margin-top:24px;
+      padding:28px;
+      text-align:center;
+      color:#5a1735;
+      background:#fff;
+      border-radius:22px;
+    "
+  >
+
+    <h2 style="margin-top:0">
+      ¿Me amas? 💕
+    </h2>
+
+    <p>
+      Elegí una respuesta.
+    </p>
+
+
+    <!-- BOTONES -->
+    <div id="buttonsArea">
+
+      <button class="answer" id="yes">
+        Sí ❤️
+      </button>
+
+      <button class="answer" id="no">
+        No 💔
+      </button>
+
+    </div>
+
+
+    <!-- MENSAJE DEL NO -->
+    <div
+      id="noMsg"
+      style="
+        display:none;
+        margin-top:18px;
+      "
+    >
+
+      <p
+        id="noText"
+        style="font-size:18px"
+      >
+        ¿Estás segura? 🥺
+      </p>
+
+
+      <!-- HELLO KITTY TRISTE -->
+      <img
+        class="sad-kitty"
+        src="https://media.tenor.com/7eK8pK8mJ9AAAAAC/hello-kitty-sad.gif"
+        alt="Hello Kitty triste"
+      >
+
+    </div>
+
+  </section>
+
+
+  <!-- CARTA -->
+  <section id="letter">
+
+    <h2>
+      Para mi bebé preciosa 💖
+    </h2>
+
+
+    <p>
+      Hace mucho que no hago una página y quería probar
+      si podía hacerte una, dedicándote lo mucho que te quiero.
+      Me encanta todo de vos.
+    </p>
+
+
+    <p>
+      Quiero que tengamos un futuro donde nuestros hijos
+      nos digan “qué asco” cuando nos demos un beso.
+      Quiero que, cuando nos salgan nuestras primeras canas,
+      miremos atrás y veamos las nuevas generaciones que
+      van a tener nuestros apellidos y tus ojos tan hermosos
+      que tenés.
+    </p>
+
+
+    <p>
+      No es un “regalo” físico, pero me dieron ganas de
+      hacerte este regalo, contando lo que me demoré.
+      Fueron 3 horas en total.
+      No te dije nada porque no sabía si me iba a salir,
+      entonces quedaba como un bldo si no lo hacía bien.
+    </p>
+
+
+    <p>
+      Espero que te guste y que puedas sentir,
+      aunque sea un poquito, todo el amor con el que
+      hice esto para vos.
+    </p>
+
+
+    <p>
+      <b>
+        Te quiero mucho, mi bebé preciosa. ❤️
+      </b>
+    </p>
+
+  </section>
+
+
+  <!-- REINICIAR -->
+  <button
+    class="restart"
+    id="restart"
+    style="display:none"
+  >
+    Volver a jugar 💖
+  </button>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* ELEMENTOS */
+
+const game =
+  document.getElementById('game');
+
+const score =
+  document.getElementById('score');
+
+const question =
+  document.getElementById('question');
+
+const letter =
+  document.getElementById('letter');
+
+const restart =
+  document.getElementById('restart');
+
+const yes =
+  document.getElementById('yes');
+
+const no =
+  document.getElementById('no');
+
+const buttonsArea =
+  document.getElementById('buttonsArea');
+
+const noMsg =
+  document.getElementById('noMsg');
+
+const noText =
+  document.getElementById('noText');
+
+const decor =
+  document.getElementById('decor');
+
+
+/* VARIABLES */
+
+let n=0;
+
+let noClicks=0;
+
+
+/* CREAR CORAZONES */
+
+function heart(){
+
+  /* TERMINÓ EL JUEGO */
+
+  if(n>=10){
+
+    question.style.display='block';
+
+    game.innerHTML=`
+
+      <div
+        class="final-heart"
+        style="
+          display:flex;
+          align-items:center;
+          justify-content:center;
+          height:100%;
+          font-size:90px;
+        "
+      >
+        💖
+      </div>
+
+    `;
+
+    score.textContent=
+      '¡Terminaste el juego! 💕';
+
+    return;
+  }
+
+
+  /* CREAR BOTÓN */
+
+  const h=
+    document.createElement('button');
+
+
+  h.className='heart';
+
+
+  /* CORAZÓN DE AMOR */
+
+  h.textContent='💖';
+
+
+  /* POSICIÓN ALEATORIA */
+
+  h.style.left=
+    (4+Math.random()*88)+'%';
+
+  h.style.top=
+    (5+Math.random()*78)+'%';
+
+
+  /* VELOCIDAD ALEATORIA */
+
+  h.style.animationDuration=
+    (0.9+Math.random()*.7)+'s';
+
+
+  /* AL TOCAR */
+
+  h.onclick=()=>{
+
+    n++;
+
+
+    score.textContent=
+      `Corazones: ${n} / 10`;
+
+
+    h.remove();
+
+
+    setTimeout(
+      heart,
+      100
+    );
+
+  };
+
+
+  game.appendChild(h);
+
+}
+
+
+/* REINICIAR TODO */
+
+function start(){
+
+  n=0;
+
+  noClicks=0;
+
+
+  question.style.display='none';
+
+  letter.style.display='none';
+
+  restart.style.display='none';
+
+
+  game.innerHTML='';
+
+
+  score.textContent=
+    'Corazones: 0 / 10';
+
+
+  /* RESTAURAR BOTÓN SÍ */
+
+  yes.style.fontSize='18px';
+
+  yes.style.padding=
+    '13px 32px';
+
+
+  /* RESTAURAR BOTÓN NO */
+
+  no.style.fontSize='18px';
+
+  no.style.position='static';
+
+  no.style.left='';
+
+  no.style.top='';
+
+
+  noMsg.style.display='none';
+
+
+  noText.textContent=
+    '¿Estás segura? 🥺';
+
+
+  /* VOLVER A CREAR CORAZÓN */
+
+  heart();
+
+}
+
+
+/* BOTÓN SÍ */
+
+yes.onclick=()=>{
+
+  question.style.display='none';
+
+  letter.style.display='block';
+
+  restart.style.display='inline-block';
+
+};
+
+
+/* BOTÓN NO */
+
+no.onclick=()=>{
+
+  noClicks++;
+
+
+  /* MOSTRAR HELLO KITTY */
+
+  noMsg.style.display='block';
+
+
+  /* HACER CRECER SÍ */
+
+  const newSize=
+    18+(noClicks*7);
+
+  yes.style.fontSize=
+    newSize+'px';
+
+
+  yes.style.padding=
+    (13+noClicks*3)+'px '+
+    (32+noClicks*5)+'px';
+
+
+  /* HACER PEQUEÑO NO */
+
+  const noSize=
+    Math.max(
+      10,
+      18-(noClicks*2)
+    );
+
+  no.style.fontSize=
+    noSize+'px';
+
+
+  /* MENSAJES */
+
+  if(noClicks===1){
+
+    noText.textContent=
+      '¿Estás segura? 🥺💔';
+
+  }
+
+  else if(noClicks===2){
+
+    noText.textContent=
+      'Piénsalo otra vez... 😭💔';
+
+  }
+
+  else if(noClicks===3){
+
+    noText.textContent=
+      '¡No me hagas esto! 😭💔';
+
+  }
+
+  else if(noClicks===4){
+
+    noText.textContent=
+      '¿De verdad vas a decir que no? 🥺';
+
+  }
+
+  else if(noClicks>=5){
+
+    noText.textContent=
+      '¡El botón No está escapando! 😭💨';
+
+  }
+
+
+  /*
+    A PARTIR DEL SEGUNDO "NO",
+    EL BOTÓN EMPIEZA A ESCAPARSE
+  */
+
+  if(noClicks>=2){
+
+    no.style.position='absolute';
+
+
+    const areaWidth=
+      buttonsArea.clientWidth;
+
+
+    const areaHeight=
+      buttonsArea.clientHeight;
+
+
+    const maxX=
+      Math.max(
+        10,
+        areaWidth-100
+      );
+
+
+    const maxY=
+      Math.max(
+        10,
+        areaHeight-50
+      );
+
+
+    no.style.left=
+      Math.random()*maxX+'px';
+
+
+    no.style.top=
+      Math.random()*maxY+'px';
+
+  }
+
+};
+
+
+/* CUANDO EL MOUSE SE ACERCA AL NO */
+
+no.addEventListener(
+  'mouseenter',
+  ()=>{
+
+    if(noClicks>=2){
+
+      no.style.position='absolute';
+
+
+      const areaWidth=
+        buttonsArea.clientWidth;
+
+
+      const areaHeight=
+        buttonsArea.clientHeight;
+
+
+      const maxX=
+        Math.max(
+          10,
+          areaWidth-100
+        );
+
+
+      const maxY=
+        Math.max(
+          10,
+          areaHeight-50
+        );
+
+
+      no.style.left=
+        Math.random()*maxX+'px';
+
+
+      no.style.top=
+        Math.random()*maxY+'px';
+
+    }
+
+  }
+);
+
+
+/* REINICIAR */
+
+restart.onclick=start;
+
+
+/* DECORACIÓN */
+
+for(
+  let i=0;
+  i<16;
+  i++
+){
+
+  const k=
+    document.createElement('div');
+
+
+  k.className='kitty';
+
+
+  k.textContent=
+    ['💗','💕','💞','💓','💘'][
+      Math.floor(
+        Math.random()*5
+      )
+    ];
+
+
+  k.style.left=
+    Math.random()*95+'%';
+
+
+  k.style.animationDelay=
+    Math.random()*9+'s';
+
+
+  k.style.fontSize=
+    (35+Math.random()*35)+'px';
+
+
+  decor.appendChild(k);
+
+}
+
+
+/* INICIAR */
+
+start();
+
+</script>
+
+</body>
+</html>
+
+
